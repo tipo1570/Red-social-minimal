@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title> Red Social Básica</title>
+</head>
+<body>
+
+    <h1> Red Social</h1>
+
+    <form id="postForm">
+        <p>
+            <input type="text" id="title" placeholder="Título" required>
+        </p>
+
+        <p>
+            <textarea id="description" placeholder="Descripción" required></textarea>
+        </p>
+
+        <p>
+            <input type="file" id="imageInput" accept="image/*" required>
+        </p>
+
+        <button type="submit">Publicar</button>
+    </form>
+
+    <hr>
+
+    <div id="feed"></div>
+
+    <script>
+        const form = document.getElementById("postForm");
+        const feed = document.getElementById("feed");
+
+        form.addEventListener("submit", function(e) {
+            e.preventDefault();
+
+            const title = document.getElementById("title").value;
+            const description = document.getElementById("description").value;
+            const imageFile = document.getElementById("imageInput").files[0];
+
+            const imageURL = URL.createObjectURL(imageFile);
+
+            const card = document.createElement("div");
+
+            const img = document.createElement("img");
+            img.src = imageURL;
+            img.width = 200; 
+
+            const h3 = document.createElement("h3");
+            h3.textContent = title;
+
+            const p = document.createElement("p");
+            p.textContent = description;
+
+            const likeBtn = document.createElement("button");
+            likeBtn.textContent = "❤️ 0";
+            let likes = 0;
+            let liked = false;
+
+            likeBtn.addEventListener("click", function() {
+                liked = !liked;
+                likes = liked ? likes + 1 : likes - 1;
+                likeBtn.textContent = "❤️" + likes;
+            });
+
+            card.appendChild(img);
+            card.appendChild(h3);
+            card.appendChild(p);
+            card.appendChild(likeBtn);
+
+            feed.prepend(card);
+
+            form.reset();
+        });
+    </script>
+
+</body>
